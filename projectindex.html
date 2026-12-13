@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerBridge | Plan Your Future</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="projectstyle.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg container">
+    <a class="navbar-brand logo" href="#" data-page="home">Career<span>Bridge</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <a class="nav-link active" href="#home" data-page="home">Home</a>
+      <a class="nav-link" href="#about" data-page="about">About</a>
+      <a class="nav-link" href="#quiz" data-page="quiz">Career Quiz</a>
+      <a class="nav-link" href="#careers" data-page="careers">Careers</a>
+      <a class="nav-link" href="#roadmap" data-page="roadmap">Roadmap</a>
+      <a class="nav-link" href="#resources" data-page="resources">Resources</a>
+      <a class="nav-link" href="#contact" data-page="contact">Contact</a>
+      <button class="btn btn-sm btn-outline-primary ms-lg-2" id="settingsBtn">Settings ⚙</button>
+    </div>
+  </nav>
+
+  <div class="settings-panel container" id="settingsPanel" hidden>
+    <div class="settings-inner">
+      <div>
+        <strong>Profile Settings</strong>
+        <p class="small muted mb-2">Update your student details.</p>
+        <input id="profileName" class="form-control form-control-sm mb-2" placeholder="Your name">
+        <input id="profileEmail" class="form-control form-control-sm mb-2" type="email" placeholder="Your email">
+        <button class="btn btn-sm btn-primary" id="saveProfile">Save Profile</button>
+      </div>
+
+      <div>
+        <strong>Theme Settings</strong>
+        <p class="small muted mb-2">Choose your preferred theme.</p>
+        <button class="btn btn-sm btn-outline-primary" id="themeBtn">Toggle Light / Dark</button>
+      </div>
+
+      <div>
+        <strong>Help & Support</strong>
+        <p class="small muted mb-2">Need help? Visit the Contact section.</p>
+        <button class="btn btn-sm btn-outline-primary" data-go="contact">Contact Us</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container py-4">
+
+  <!-- HOME PAGE -->
+  <section class="page active" id="home">
+    <div class="hero row align-items-center g-4">
+      <div class="col-lg-7">
+        <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+        <h1>Discover Your Passion.<br><span>Build Your Future.</span></h1>
+        <p class="lead muted">
+          CareerBridge helps students explore career options, understand required skills,
+          and plan their learning journey with confidence.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button class="btn btn-primary btn-lg" data-go="quiz">Take Career Quiz</button>
+          <button class="btn btn-outline-primary btn-lg" data-go="careers">Explore Careers</button>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="hero-art">
+          <div class="art-icon">🚀</div>
+          <h3>Your journey. Your future.</h3>
+          <p>Explore • Learn • Grow</p>
+          <div class="art-pills">
+            <span>Skills</span>
+            <span>Goals</span>
+            <span>Success</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-heading mt-5">
+      <p class="eyebrow">GET STARTED</p>
+      <h2>Build a career that fits you</h2>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">🧭</div>
+          <h5>Discover Yourself</h5>
+          <p>Understand your interests through a simple career quiz.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <h5>Explore Careers</h5>
+          <p>Learn about different fields and the skills they require.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon">📈</div>
+          <h5>Plan Your Future</h5>
+          <p>Set learning goals and track your progress.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-shortcut mt-4">
+      <div>
+        <h4>Ready to take your next step?</h4>
+        <p class="mb-0">Visit your dashboard to see your career activity.</p>
+      </div>
+      <button class="btn btn-light" data-go="dashboard">Open Dashboard</button>
+    </div>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section class="page" id="about">
+    <div class="section-heading">
+      <p class="eyebrow">ABOUT CAREERBRIDGE</p>
+      <h2>Helping students plan with confidence</h2>
+    </div>
+
+    <div class="content-card">
+      <p>
+        CareerBridge is a student-friendly career planning website.
+        It provides a simple place to explore career fields, identify interests,
+        view learning resources, and create personal goals.
+      </p>
+
+      <h5>Our mission</h5>
+      <p>
+        To make career exploration easier by giving students useful information
+        and a clear starting point for their future.
+      </p>
+
+      <h5>Who can use it?</h5>
+      <p>
+        Students who are unsure about career choices or want to organize
+        their learning journey can use CareerBridge.
+      </p>
+    </div>
+  </section>
+
+  <!-- CAREER QUIZ PAGE -->
+  <section class="page" id="quiz">
+    <div class="section-heading">
+      <p class="eyebrow">CAREER QUIZ</p>
+      <h2>Discover your interests</h2>
+      <p class="muted">Choose the option that sounds most interesting to you.</p>
+    </div>
+
+    <form id="careerQuiz" class="content-card">
+
+      <div class="quiz-question">
+        <h5>1. Which activity do you enjoy most?</h5>
+        <label><input type="radio" name="q1" value="tech" required> Solving problems using technology</label>
+        <label><input type="radio" name="q1" value="design"> Creating designs and visuals</label>
+        <label><input type="radio" name="q1" value="business"> Planning, leading, and organizing</label>
+        <label><input type="radio" name="q1" value="science"> Exploring science and research</label>
+      </div>
+
+      <div class="quiz-question">
+        <h5>2. Which task would you choose?</h5>
+        <label><input type="radio" name="q2" value="tech" required> Building an app or website</label>
+        <label><input type="radio" name="q2" value="design"> Designing a poster or interface</label>
+        <label><input type="radio" name="q2" value="business"> Managing a small project</label>
+        <label><input type="radio" name="q2" value="science"> Doing an experiment</label>
+      </div>
+
+      <div class="quiz-question">
+        <h5>3. Which skill would you most like to improve?</h5>
+        <label><input type="radio" name="q3" value="tech" required> Coding and logical thinking</label>
+        <label><input type="radio" name="q3" value="design"> Creativity and visual communication</label>
+        <label><input type="radio" name="q3" value="business"> Communication and leadership</label>
+        <label><input type="radio" name="q3" value="science"> Analysis and investigation</label>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Show My Result</button>
+
+      <div id="quizResult" class="result-box mt-3" aria-live="polite">
+        Your recommendation will appear here.
+      </div>
+    </form>
+  </section>
+
+  <!-- CAREERS PAGE -->
+  <section class="page" id="careers">
+    <div class="section-heading">
+      <p class="eyebrow">CAREER EXPLORATION</p>
+      <h2>Explore career paths</h2>
+      <p class="muted">Select a field to understand what it involves.</p>
+    </div>
+
+    <div class="row g-3" id="careerCards">
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">💻</div>
+          <h5>Software Developer</h5>
+          <p>Creates websites, apps, and software to solve real-world problems.</p>
+          <strong>Useful skills</strong>
+          <p>Programming, problem-solving, teamwork.</p>
+          <a href="https://www.youtube.com/results?search_query=software+development+for+beginners" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">🎨</div>
+          <h5>Graphic Designer</h5>
+          <p>Creates visual content for brands, websites, and digital media.</p>
+          <strong>Useful skills</strong>
+          <p>Creativity, typography, design tools.</p>
+          <a href="https://www.youtube.com/results?search_query=graphic+design+for+beginners" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">📊</div>
+          <h5>Business Manager</h5>
+          <p>Plans work, supports teams, and helps organizations reach goals.</p>
+          <strong>Useful skills</strong>
+          <p>Leadership, communication, planning.</p>
+          <a href="https://www.youtube.com/results?search_query=business+management+for+beginners" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">🔬</div>
+          <h5>Research Scientist</h5>
+          <p>Studies questions, performs experiments, and analyzes findings.</p>
+          <strong>Useful skills</strong>
+          <p>Research, critical thinking, analysis.</p>
+          <a href="https://www.youtube.com/results?search_query=scientific+research+basics" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">🛡️</div>
+          <h5>Cyber Security</h5>
+          <p>Helps protect computer systems, networks, and information.</p>
+          <strong>Useful skills</strong>
+          <p>Networking, security basics, attention to detail.</p>
+          <a href="https://www.youtube.com/results?search_query=cybersecurity+for+beginners" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="career-card">
+          <div class="feature-icon">🤖</div>
+          <h5>Artificial Intelligence</h5>
+          <p>Builds systems that can learn from data and assist with tasks.</p>
+          <strong>Useful skills</strong>
+          <p>Programming, mathematics, data basics.</p>
+          <a href="https://www.youtube.com/results?search_query=artificial+intelligence+for+beginners" target="_blank" rel="noopener">Learning videos ↗</a>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ROADMAP PAGE -->
+  <section class="page" id="roadmap">
+    <div class="section-heading">
+      <p class="eyebrow">YOUR ACTION PLAN</p>
+      <h2>Career learning roadmap</h2>
+      <p class="muted">Add tasks and mark them complete as you learn.</p>
+    </div>
+
+    <div class="content-card">
+      <form id="taskForm" class="d-flex flex-column flex-sm-row gap-2">
+        <input id="taskInput" class="form-control" placeholder="Example: Complete HTML basics" maxlength="90" required>
+        <button class="btn btn-primary" type="submit">Add Goal</button>
+      </form>
+
+      <div class="progress-wrap mt-4">
+        <div class="d-flex justify-content-between">
+          <strong>Your progress</strong>
+          <strong id="roadmapPercent">0%</strong>
+        </div>
+        <div class="progress mt-2">
+          <div id="roadmapBar" class="progress-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list mt-3"></ul>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PAGE -->
+  <section class="page" id="dashboard">
+    <div class="section-heading">
+      <p class="eyebrow">STUDENT OVERVIEW</p>
+      <h2>My Dashboard</h2>
+      <p class="muted">A quick view of your CareerBridge activity.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="stat-card">
+          <span>Student</span>
+          <h4 id="dashboardName">Student</h4>
+          <small id="dashboardEmail">Add your profile in Settings</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <span>Quiz Recommendation</span>
+          <h4 id="dashboardCareer">Not completed</h4>
+          <small>Your suggested career field</small>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="stat-card">
+          <span>Roadmap Progress</span>
+          <h4 id="dashboardProgress">0%</h4>
+          <small>Completed learning goals</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card mt-3">
+      <h5>Keep moving forward</h5>
+      <p class="mb-0">
+        Small learning steps can help you build a strong future.
+        Complete your roadmap tasks and explore useful resources.
+      </p>
+    </div>
+  </section>
+
+  <!-- RESOURCES PAGE -->
+  <section class="page" id="resources">
+    <div class="section-heading">
+      <p class="eyebrow">LEARNING CORNER</p>
+      <h2>Free learning resources</h2>
+      <p class="muted">Start learning with beginner-friendly tutorials.</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="resource-card">
+          <h5>🌐 Web Development</h5>
+          <p>Learn HTML, CSS, JavaScript, and build websites.</p>
+          <a target="_blank" rel="noopener" href="https://www.freecodecamp.org/learn/">Visit freeCodeCamp ↗</a>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="resource-card">
+          <h5>🐍 Programming</h5>
+          <p>Practice programming concepts and problem solving.</p>
+          <a target="_blank" rel="noopener" href="https://www.w3schools.com/">Visit W3Schools ↗</a>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="resource-card">
+          <h5>🎨 Graphic Design</h5>
+          <p>Explore design basics, colors, and visual communication.</p>
+          <a target="_blank" rel="noopener" href="https://www.canva.com/designschool/">Visit Canva Design School ↗</a>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="resource-card">
+          <h5>🔐 Cyber Security</h5>
+          <p>Understand online safety and security fundamentals.</p>
+          <a target="_blank" rel="noopener" href="https://www.netacad.com/">Visit Cisco Networking Academy ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT PAGE -->
+  <section class="page" id="contact">
+    <div class="section-heading">
+      <p class="eyebrow">GET IN TOUCH</p>
+      <h2>Contact CareerBridge</h2>
+      <p class="muted">Send a message or feedback.</p>
+    </div>
+
+    <form id="contactForm" class="content-card contact-form">
+      <label class="form-label" for="contactName">Your Name</label>
+      <input id="contactName" class="form-control mb-3" required>
+
+      <label class="form-label" for="contactEmail">Email Address</label>
+      <input id="contactEmail" type="email" class="form-control mb-3" required>
+
+      <label class="form-label" for="contactMessage">Message</label>
+      <textarea id="contactMessage" class="form-control mb-3" rows="4" required></textarea>
+
+      <button class="btn btn-primary" type="submit">Submit Message</button>
+      <p id="contactStatus" class="mt-3 mb-0" aria-live="polite"></p>
+
+      <small class="muted d-block mt-2">
+        Demo form: your message is confirmed on this page and is not emailed.
+      </small>
+    </form>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span><strong>CareerBridge</strong> – Plan Your Future</span>
+    <span>Student Career Planning Project</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="projectscript.js"></script>
+</body>
+</html>
